@@ -2,7 +2,7 @@
 author: beto.group
 contributor: []
 version: 1.0.7
-id: loading-logo
+id: loading-logo-732
 name: LOADING LOGO
 description: A specific, resilient component designed to locate and display the animated BETO logo using fuzzy search and session-based caching.
 status: stable
