@@ -52,12 +52,18 @@ function loadScript(src, onload, onerror) {
 
 // Fuzzy search for a file using Fuse.js and the Obsidian file index.
 async function fuzzyFindFile(filename) {
+  const files = app.vault.getFiles();
+  
+  // Fast path: find exact filename match first to avoid expensive indexing
+  const exact = files.find(f => f.path.endsWith(filename));
+  if (exact) return exact;
+
   if (!window.Fuse) {
     await new Promise((resolve, reject) =>
       loadScript("https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js", resolve, reject)
     );
   }
-  const files = app.vault.getFiles();
+  
   const fuse = new Fuse(files, {
     keys: ["path"],
     includeScore: true,
@@ -67,7 +73,7 @@ async function fuzzyFindFile(filename) {
   if (results.length > 0) {
     return results[0].item;
   }
-  return files.find(f => f.path.endsWith(filename)) || null;
+  return null;
 }
 
 // Get an Obsidian resource path that the browser can use.

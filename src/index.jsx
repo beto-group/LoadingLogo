@@ -27,10 +27,11 @@ const RootView = () => {
     styleEl.innerHTML = immersiveCss;
     document.head.appendChild(styleEl);
     
+    const cmdFile = dc.resolvePath("LOADING LOGO/data/mcp_commands.json");
     // Polling watch daemon
     const interval = setInterval(async () => {
       try {
-        const cmdFile = dc.resolvePath("LOADING LOGO/data/mcp_commands.json");
+        if (!cmdFile) return;
         const stat = await app.vault.adapter.stat(cmdFile);
         if (stat && stat.mtime > stamp) {
           setStamp(stat.mtime);
